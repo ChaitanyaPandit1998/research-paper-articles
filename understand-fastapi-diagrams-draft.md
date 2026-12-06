@@ -112,6 +112,8 @@ I opened **Illustrate this scene → Story illustration**, asked for this three-
 
 Two skills guide that workflow. The first turns the scene and teaching goal into a visual brief. The second turns that brief into a drawing plan that VectorCraft renders as a PNG. Story illustrations also use cast guidance for depicting characters. [Design skill](https://github.com/ChaitanyaPandit1998/gpt-under-the-hood/blob/64a0855be8c6a06aba1c98fa98dabb0e97189d18/code-understanding-tool/skills/design-explanation-visual/SKILL.md) · [VectorCraft composition skill](https://github.com/ChaitanyaPandit1998/gpt-under-the-hood/blob/64a0855be8c6a06aba1c98fa98dabb0e97189d18/code-understanding-tool/skills/compose-vectorcraft-visual/SKILL.md) · [Story cast guidance](https://github.com/ChaitanyaPandit1998/gpt-under-the-hood/blob/64a0855be8c6a06aba1c98fa98dabb0e97189d18/code-understanding-tool/skills/compose-vectorcraft-visual/references/story-cast.md)
 
+VectorCraft, the renderer I used for this illustration, is an open-source vector drawing tool from the ArtCraft team. In his AI Engineer CODE Summit 2026 talk, ArtCraft CEO Brandon Thomas explains how the team uses Rust and AI coding agents to build open-source creative tools. [VectorCraft on GitHub](https://github.com/storytold/vectorcraft) · [Watch Brandon Thomas’s talk](https://www.youtube.com/watch?v=UCL4K36SHp0)
+
 ## 4. Check what you can predict
 
 Find the arrow from the **Intake desk** to the **Rule checker**. What does FastAPI pass at that point? If the client sends `100`, where does the validation outcome change?
