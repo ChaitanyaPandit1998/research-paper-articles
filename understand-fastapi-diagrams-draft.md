@@ -1,10 +1,10 @@
 # How I Traced a FastAPI Validation Error with Understand
 
-I sent two requests to the tutorial app from FastAPI PR #12199. `/items/?limit=100` worked. `/items/?limit=101` returned **HTTP 422**. The question I brought to the pull request was simple. **Where does FastAPI decide that `101` is too high?** [FastAPI PR #12199](https://github.com/fastapi/fastapi/pull/12199)
+I built Understand because I want to be able to explain the code I build with AI. When I’m reading a pull request, I can open the source behind an explanation and ask about the part I’m still working through.
+
+I tried this on FastAPI PR #12199. The tutorial endpoint returned **HTTP 200** for `limit=100` and **HTTP 422** for `limit=101`. **Where does FastAPI decide that `101` is too high?** [FastAPI PR #12199](https://github.com/fastapi/fastapi/pull/12199)
 
 > **Could you explain what changed in a pull request after its tests pass?** Geoffrey Litt, a design engineer at Notion, explores that question in his AI Engineer talk. He shows how agents can turn code changes into walkthroughs and quiz readers to help them spot gaps in their understanding. [Understanding is the new bottleneck](https://ai.engineer/talks/WkBPX-oDMnA-understanding-is-new-bottleneck) · [Watch the quiz segment at 10:05](https://www.youtube.com/watch?v=WkBPX-oDMnA&t=605s)
-
-I built Understand for the moment when an AI explanation sounds right and I want to see exactly what supports it. In this walkthrough, I’ll follow `101` through the code, open the source behind the explanation, and check what the client actually got back.
 
 In the first article, I used Understand to unpack a short passage about the Riemann Hypothesis. This time, I’m applying the same habit of following an explanation back to its source to a real pull request. [Read the first article on Medium](https://medium.com/%40mohitchaitanya/i-built-an-ai-tool-for-reading-code-then-i-gave-it-the-riemann-hypothesis-33481a45f8b6)
 
@@ -122,8 +122,10 @@ Find the arrow from the **Intake desk** to the **Rule checker**. What does FastA
 
 The validation helper receives the dictionary of collected values. I can see that on **line 780**, where FastAPI passes `value=params_to_process`. With `100`, FastAPI still reads the query value and hands it off in the same way. The outcome changes at the rule check because `100` satisfies `le=100`. In the local run, that request returned **HTTP 200**. [Validation call at the imported commit](https://github.com/fastapi/fastapi/blob/dbe50fd196389097659cab70292c12b2902316e3/fastapi/dependencies/utils.py#L779-L782)
 
-That’s the habit I want to take into the next PR. Pick one concrete input, predict where its behavior changes, and check the code or test that supports the prediction.
+Now imagine the next PR raises the maximum to `101`. I know which rule to look for, what response to expect for that request, and what I’d check in a test. That’s what I want from understanding code I build with AI. When the next change comes along, I can explain what it will do and check that prediction myself.
 
-**Try it yourself**
+### What’s next
 
-Open Understand, choose **Pull request**, paste the URL for FastAPI PR #12199, and click **Load PR**. Select **Implementation: fastapi - part 1**, click **Generate this chapter**, and ask what happens to `limit=101`. [Understand source and setup instructions](https://github.com/ChaitanyaPandit1998/gpt-under-the-hood/tree/main/code-understanding-tool) · [FastAPI PR #12199](https://github.com/fastapi/fastapi/pull/12199)
+In the next articles, I’ll show how Understand builds and reviews an explanation, and what we learned from testing its diagrams. One of my favorite examples is a retry diagram that looked convincing until we followed the arrows and found it never showed the retry.
+
+If you’d like to try Understand, grab the code on GitHub and follow the README to run it on your machine. Start with FastAPI PR #12199 in the **Pull request** tab, or bring a public PR you’ve been meaning to read. If you give it a try, let me know what helped, where you got stuck, and what you’d like the tool to do next. [Understand source code and setup](https://github.com/ChaitanyaPandit1998/gpt-under-the-hood/tree/main/code-understanding-tool) · [FastAPI PR #12199](https://github.com/fastapi/fastapi/pull/12199)
