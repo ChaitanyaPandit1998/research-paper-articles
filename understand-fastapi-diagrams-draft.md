@@ -56,6 +56,8 @@ Here’s how Understand answered the question.
 
 ## 2. Follow `101` in Direct mode
 
+**Direct mode** explains the material step by step and lets you open the source behind its claims.
+
 I opened **Validate the collected values as one model** in the PR chapter and clicked its citation. Understand opened the evidence panel at **chapter lines 126–149** and showed the corresponding lines in `fastapi/dependencies/utils.py`. [Query collection and validation in the pinned source](https://github.com/fastapi/fastapi/blob/dbe50fd196389097659cab70292c12b2902316e3/fastapi/dependencies/utils.py#L763-L782)
 
 - **Lines 763–765 read and store the value.** FastAPI reads `"101"` from the query string and stores that text under `limit` in `params_to_process`, the dictionary of collected values.
@@ -97,6 +99,8 @@ Understand generated the Direct diagram below from that summary and displays it 
 *In **Maps and coverage**, follow `101` from top to bottom. FastAPI reads it as text and passes it to Pydantic. Pydantic rejects it because the maximum is `100`, and FastAPI returns HTTP 422. [Enlarge the desktop flow](understand-fastapi-diagrams-assets/focus-direct-compact-desktop.png).*
 
 ## 3. Follow the same request in Story mode
+
+**Story mode** explains the same material through an analogy and shows what each part of the story represents.
 
 I switched the same study from **Direct** to **Story**. Understand turned the request into a scene at an intake desk. A visitor hands over a slip marked `limit=101`. The clerk writes `101` in the `limit` box and hands the form to a rule checker. What should come back to the desk?
 
