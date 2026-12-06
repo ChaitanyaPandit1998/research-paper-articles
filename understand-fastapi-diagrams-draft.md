@@ -2,6 +2,10 @@
 
 I built Understand because I want to be able to explain the code I build with AI. When I’m reading a pull request, I can open the source behind an explanation and ask about the part I’m still working through.
 
+![Tangled black lines resolve into clear paths with connected dots.](understand-fastapi-diagrams-assets/understand-concept.png)
+
+*Understand turns complex material into a story you can follow, with links back to the source.*
+
 I tried this on FastAPI PR #12199. The tutorial endpoint returned **HTTP 200** for `limit=100` and **HTTP 422** for `limit=101`. **Where does FastAPI decide that `101` is too high?** [FastAPI PR #12199](https://github.com/fastapi/fastapi/pull/12199)
 
 > **Could you explain what changed in a pull request after its tests pass?** Geoffrey Litt, a design engineer at Notion, explores that question in his AI Engineer talk. He shows how agents can turn code changes into walkthroughs and quiz readers to help them spot gaps in their understanding. [Understanding is the new bottleneck](https://ai.engineer/talks/WkBPX-oDMnA-understanding-is-new-bottleneck) · [Watch the quiz segment at 10:05](https://www.youtube.com/watch?v=WkBPX-oDMnA&t=605s)
