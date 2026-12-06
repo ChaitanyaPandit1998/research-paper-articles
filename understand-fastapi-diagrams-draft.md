@@ -90,7 +90,7 @@ I wanted one diagram that showed the whole request. I opened a new study in Unde
 - **The rule** caps `limit` at `100`.
 - **The local test** returned HTTP 422 for `limit=101`.
 
-Understand generated the Direct diagram below from that summary. The Story view in the next section uses the same study. Citations in both views open the summary I pasted into Documentation.
+Understand generated the Direct diagram below from that summary and displays it as an interactive map using React Flow. The Story view in the next section uses the same study. Citations in both views open the summary I pasted into Documentation. [Understand architecture guide](https://github.com/ChaitanyaPandit1998/gpt-under-the-hood/blob/64a0855be8c6a06aba1c98fa98dabb0e97189d18/code-understanding-tool/docs/architecture.md)
 
 ![Understand’s desktop Direct mode with Maps and coverage open and a vertical four-step flow from limit=101 to HTTP 422.](understand-fastapi-diagrams-assets/focus-direct-compact-desktop.png)
 
@@ -109,6 +109,8 @@ The illustration used the summary I pasted into Understand, which is why the pan
 The rule checker sends the rejection back to the desk because `101` exceeds `100`. Under **What this represents**, the visitor is the client, the desk is FastAPI, and the rule checker is Pydantic validation.
 
 I opened **Illustrate this scene → Story illustration**, asked for this three-lane layout in the visual brief, and clicked **Render image**. Understand’s VectorCraft workflow rendered the image beside the story.
+
+Two skills guide that workflow. The first turns the scene and teaching goal into a visual brief. The second turns that brief into a drawing plan that VectorCraft renders as a PNG. Story illustrations also use cast guidance for depicting characters. [Design skill](https://github.com/ChaitanyaPandit1998/gpt-under-the-hood/blob/64a0855be8c6a06aba1c98fa98dabb0e97189d18/code-understanding-tool/skills/design-explanation-visual/SKILL.md) · [VectorCraft composition skill](https://github.com/ChaitanyaPandit1998/gpt-under-the-hood/blob/64a0855be8c6a06aba1c98fa98dabb0e97189d18/code-understanding-tool/skills/compose-vectorcraft-visual/SKILL.md) · [Story cast guidance](https://github.com/ChaitanyaPandit1998/gpt-under-the-hood/blob/64a0855be8c6a06aba1c98fa98dabb0e97189d18/code-understanding-tool/skills/compose-vectorcraft-visual/references/story-cast.md)
 
 ## 4. Check what you can predict
 
